@@ -1,0 +1,94 @@
+{
+        "window": {
+                "title": "列车信息显示屏",
+                "width": 1920,
+                "height": 1080
+        },
+        "layout": {
+                "type": "VBoxLayout",
+                "stretch": [2, 1],
+                "elements": [{
+                                "type": "HBoxLayout",
+                                "stretch": [3, 1],
+                                "elements": [{
+                                                "type": "Frame",
+                                                "sizePolicy": {
+                                                        "horizontal": "Expanding",
+                                                        "vertical": "Expanding"
+                                                },
+                                                "frameShape": "Box",
+                                                "lineWidth": 2,
+                                                "layout": {
+                                                        "type": "VBoxLayout",
+                                                        "stretch": [1],
+                                                        "spacing": 0,
+                                                        "margins": [0, 0, 0, 0],
+                                                        "elements": [{
+                                                                "type": "LiveStreamPlayer",
+                                                                "streamUrl": "rtsp://127.0.0.1:8554/rtsp001",
+                                                                "sizePolicy": {
+                                                                        "horizontal": "Expanding",
+                                                                        "vertical": "Expanding"
+                                                                },
+                                                                "minimumSize": {
+                                                                        "width": 0,
+                                                                        "height": 0
+                                                                },
+                                                                "aspectRatioMode": "KeepAspectRatioByExpanding"
+                                                        }]
+                                                }
+                                        },
+                                        {
+                                                "type": "Frame",
+                                                "frameShape": "Box",
+                                                "lineWidth": 2,
+                                                "styleSheet": "border-color: #cccccc;",
+                                                "widthFraction": "1/4",
+                                                "layout": {
+                                                        "type": "VBoxLayout",
+                                                        "elements": [{
+                                                                        "type": "TopBar",
+                                                                        "styleSheet": "background-color: #f2f2f2; padding: 10px; border-radius: 5px;"
+                                                                },
+                                                                {
+                                                                        "type": "TrainInfo",
+                                                                        "label": "本次列车开往:",
+                                                                        "destination": "沙田",
+                                                                        "time": "8 分钟",
+                                                                        "styleSheet": "background-color: #ffcccc; padding: 20px; margin-bottom: 15px; border-radius: 10px; font-size: 20px;"
+                                                                },
+                                                                {
+                                                                        "type": "TrainInfo",
+                                                                        "label": "下一班列车:",
+                                                                        "destination": "沙田",
+                                                                        "time": "16 分钟",
+                                                                        "styleSheet": "background-color: #e6f7ff; padding: 20px; margin-bottom: 15px; border-radius: 10px; font-size: 20px;"
+                                                                }
+                                                        ]
+                                                }
+                                        }
+                                ]
+                        },
+                        {
+                                "type": "Frame",
+                                "frameShape": "Box",
+                                "lineWidth": 2,
+                                "layout": {
+                                        "type": "VBoxLayout",
+                                        "elements": [{
+                                                        "type": "NoticeInfo"
+                                                },
+                                                {
+                                                        "type": "StationInfo"
+                                                }
+                                        ]
+                                }
+                        }
+                ]
+        },
+        "style": {
+                "mainWindow": {
+                        "backgroundColor": "#ffffff"
+                }
+        }
+}
